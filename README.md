@@ -8,7 +8,8 @@ Preview it in your goggles, then download the PNG or write it straight to your d
 
 [**Open the tool**](https://jovills.github.io/Betaflight-custom-background-maker/) &nbsp;·&nbsp;
 [Download as ZIP](https://github.com/Jovills/Betaflight-custom-background-maker/archive/refs/heads/main.zip) &nbsp;·&nbsp;
-[Report a problem](https://github.com/Jovills/Betaflight-custom-background-maker/issues)
+[Report a problem](https://github.com/Jovills/Betaflight-custom-background-maker/issues) &nbsp;·&nbsp;
+[Instagram](https://www.instagram.com/jovillsfpv/)
 
 [![License: GPL v3](https://img.shields.io/github/license/Jovills/Betaflight-custom-background-maker?color=2bd96b)](LICENSE)
 ![Single HTML file](https://img.shields.io/badge/single-HTML%20file-2bd96b)
@@ -123,6 +124,10 @@ The boot logo is stored as 96 OSD font characters laid out 24 across and 4 down.
 
 **It says the browser can not use USB.**
 Open the page in Chrome, Edge or Opera on a computer. Firefox and Safari do not offer USB serial access.
+
+## Instructions and updates
+
+Walkthroughs and news about the tool are on Instagram: [@jovillsfpv](https://www.instagram.com/jovillsfpv/).
 
 ## Contributing
 
