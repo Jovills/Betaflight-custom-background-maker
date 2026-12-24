@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Betaflight Background Maker</title>
+<title>Betaflight Background Maker | custom OSD boot logo in your browser</title>
+<meta name="description" content="Turn any picture into a Betaflight OSD boot logo (288 x 72, black, white and see-through green). Preview it in FPV goggles, download the PNG or write it straight to your drone. Runs in your browser, nothing is uploaded.">
+<meta name="theme-color" content="#0e110b">
+<link rel="canonical" href="https://jovills.github.io/Betaflight-custom-background-maker/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161a11'/%3E%3Crect x='4' y='8' width='8' height='16' fill='%23fff'/%3E%3Crect x='12' y='8' width='8' height='16' fill='%2300ff00'/%3E%3Crect x='20.5' y='8.5' width='7' height='15' fill='%23000' stroke='%23777'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Betaflight Background Maker">
+<meta property="og:description" content="Turn any picture into a Betaflight OSD boot logo (288 x 72, black, white and see-through green). Preview it in FPV goggles, download the PNG or write it straight to your drone. Runs in your browser, nothing is uploaded.">
+<meta property="og:url" content="https://jovills.github.io/Betaflight-custom-background-maker/">
+<meta property="og:image" content="https://jovills.github.io/Betaflight-custom-background-maker/docs/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Betaflight Background Maker">
+<meta name="twitter:description" content="Turn any picture into a Betaflight OSD boot logo (288 x 72, black, white and see-through green). Preview it in FPV goggles, download the PNG or write it straight to your drone. Runs in your browser, nothing is uploaded.">
+<meta name="twitter:image" content="https://jovills.github.io/Betaflight-custom-background-maker/docs/social-preview.png">
 <style>
 :root{--bg:#f3f4f1;--panel:#fff;--ink:#14180f;--mute:#5d6554;--line:#d5d9cd;--accent:#00a844;--accent-ink:#fff;--stage:#15180f;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0e110b;--panel:#171b12;--ink:#eef2e6;--mute:#9aa38d;--line:#2b3223;--accent:#2bd96b;--accent-ink:#04200d;--stage:#06080400;color-scheme:dark}}
@@ -14,6 +27,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 "Chakra Petch
 .side{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:10px 12px 0;display:flex;flex-direction:column}
 .side .body{flex:1}
 h1{margin:0 0 6px;font-size:16px;font-weight:600}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.gh{font-size:11px;line-height:1.2;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 7px;margin-top:1px;white-space:nowrap}
+.gh:hover,.gh:focus-visible{color:var(--ink);border-color:var(--mute)}
 .grp{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:9px 0 3px;border-top:1px solid var(--line);padding-top:7px}
 .r{display:grid;grid-template-columns:92px 1fr 54px;gap:6px;align-items:center;margin:3px 0}
 .r.s2{grid-template-columns:92px 1fr}
@@ -33,6 +49,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .export{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:8px 0 10px;margin-top:8px}
 .export .row{display:flex;gap:6px;align-items:center}
 
+.drone{border-top:1px solid var(--line);margin-top:8px;padding-top:7px}
+.drone .t{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.drone .row button{flex:1}
+.dstat{font-size:11px;color:var(--mute);margin-top:5px;line-height:1.3}
+.dstat[data-k=ok]{color:var(--accent)}
+.dstat[data-k=err]{color:#e0554f}
+.dbar{height:5px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}
+.dbar[hidden]{display:none}
+.dbar i{display:block;height:100%;width:0;background:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
 .swatch{display:inline-block;width:10px;height:10px;border:1px solid var(--line);vertical-align:-1px;margin:0 2px 0 6px}
 .stage{display:flex;flex-direction:column;gap:8px;padding:10px;min-width:0;min-height:0}
 .gwrap{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;gap:8px;padding:2px;background:var(--stage);background-color:#0a0c08;border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -54,14 +80,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .stage{height:92vh}
  .bar{grid-template-columns:1fr}
 }
-@media(max-height:700px){.r{margin:1px 0}.grp{margin:5px 0 2px;padding-top:4px}h1{font-size:14px}}
+@media(max-height:760px){.r{margin:1px 0}.grp{margin:5px 0 2px;padding-top:4px}.side{padding-top:6px}h1{font-size:14px;margin-bottom:3px}.drop{padding:5px}.export{margin-top:3px;padding:5px 0 6px}.drone{margin-top:4px;padding-top:5px}.dstat{margin-top:3px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
 <div class="body">
-<h1>Betaflight Background Maker</h1>
+<div class="top"><h1>Betaflight Background Maker</h1><a class="gh" href="https://github.com/Jovills/Betaflight-custom-background-maker" target="_blank" rel="noopener" title="Source code, docs and issues">GitHub</a></div>
 <div class="drop" id="drop" tabindex="0" role="button">Drop, click or paste your picture<input id="file" type="file" accept="image/*" hidden></div>
 
 <div class="grp">Size</div>
@@ -89,7 +115,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </div>
 <div class="export">
 <div class="row"><button class="primary" id="dl" type="button">Download PNG</button><button id="reset" type="button">Reset</button></div>
-<div style="font-size:11px;color:var(--mute);margin-top:5px"><span class="swatch" style="background:#000;margin-left:0"></span>black<span class="swatch" style="background:#fff"></span>white<span class="swatch" style="background:#00ff00"></span>green 0,255,0 = see-through. Saves at exactly the size set above.</div>
+<div style="font-size:11px;color:var(--mute);margin-top:5px"><span class="swatch" style="background:#000;margin-left:0"></span>black<span class="swatch" style="background:#fff"></span>white<span class="swatch" style="background:#00ff00"></span>green 0,255,0 = see-through</div>
+<div class="drone">
+<div class="row"><button id="dConn" type="button" title="Plug the flight controller in with USB. Analog OSD only.">Connect drone</button><button class="primary" id="dWrite" type="button" disabled title="Writes the logo straight into the drone's OSD chip, no Betaflight Configurator needed">Write to drone</button></div>
+<div class="dbar" id="dBarW" hidden><i id="dBar"></i></div>
+<div class="dstat" id="dStat">USB: close Betaflight Configurator first.</div>
+</div>
 </div>
 </aside>
 
@@ -256,6 +287,7 @@ function render(){
  logoT=document.createElement('canvas');logoT.width=W;logoT.height=H;
  logoT.getContext('2d').putImageData(new ImageData(q,W,H),0,0);
  drawGoggle();
+ dUI();
 }
 
 function drawGoggle(){
@@ -348,6 +380,149 @@ $('reset').onclick=()=>{
 $('dl').onclick=()=>{
  out.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='betaflight-background-'+out.width+'x'+out.height+'.png';document.body.appendChild(a);a.click();a.remove()},'image/png');
 };
+
+// ---------- Write to drone: USB serial + MSP, analog OSD chip ----------
+// The Betaflight boot logo is 96 font characters (12x18 px, 2 bits per pixel, 54 bytes each)
+// stored in the OSD chip at characters 160-255, 24 across and 4 down.
+const MSP_API_VERSION=1,MSP_FC_VARIANT=2,MSP_FC_VERSION=3,MSP_OSD_CONFIG=84,MSP_OSD_CHAR_WRITE=87,LOGO_FIRST=160;
+const D={port:null,writer:null,reader:null,loop:null,pend:null,ready:false,busy:false};
+const dStat=(t,k)=>{$('dStat').textContent=t;$('dStat').dataset.k=k||''};
+
+function mspFrame(cmd,pl){
+ const f=new Uint8Array(6+pl.length);
+ f[0]=36;f[1]=77;f[2]=60;f[3]=pl.length;f[4]=cmd;
+ let c=pl.length^cmd;
+ for(let i=0;i<pl.length;i++){f[5+i]=pl[i];c^=pl[i]}
+ f[5+pl.length]=c;
+ return f;
+}
+function mspParser(onFrame){
+ let st=0,bad=false,size=0,cmd=0,ck=0,pl=[];
+ return b=>{
+  if(st===0){if(b===36)st=1}
+  else if(st===1)st=b===77?2:b===36?1:0;
+  else if(st===2){if(b===62||b===33){bad=b===33;st=3}else st=b===36?1:0}
+  else if(st===3){size=b;ck=b;pl=[];st=4}
+  else if(st===4){cmd=b;ck^=b;st=size?5:6}
+  else if(st===5){pl.push(b);ck^=b;if(pl.length===size)st=6}
+  else{if(b===ck)onFrame(cmd,pl,bad);st=0}
+ };
+}
+async function dRead(port){
+ const parse=mspParser((cmd,pl,bad)=>{
+  const p=D.pend;if(!p||p.cmd!==cmd)return;
+  D.pend=null;clearTimeout(p.t);
+  bad?p.rej(new Error('rejected')):p.res(pl);
+ });
+ while(D.port===port&&port.readable){
+  const rd=port.readable.getReader();D.reader=rd;let end=false;
+  try{for(;;){const r=await rd.read();if(r.done){end=true;break}for(let i=0;i<r.value.length;i++)parse(r.value[i])}}
+  catch(e){end=!port.readable}
+  finally{rd.releaseLock()}
+  if(end)break;
+ }
+ if(D.port===port)dLost();
+}
+function mspReq(cmd,pl,ms){
+ return new Promise((res,rej)=>{
+  if(!D.port||!D.writer)return rej(new Error('not connected'));
+  if(D.pend)return rej(new Error('busy'));
+  const t=setTimeout(()=>{D.pend=null;rej(new Error('timeout'))},ms||1000);
+  D.pend={cmd,res,rej,t};
+  D.writer.write(mspFrame(cmd,pl||[])).catch(e=>{clearTimeout(t);D.pend=null;rej(e)});
+ });
+}
+async function mspTry(cmd,pl,tries,ms){
+ for(let i=1;;i++){
+  try{return await mspReq(cmd,pl,ms)}
+  catch(e){if(e.message!=='timeout'||i>=(tries||3))throw e}
+ }
+}
+async function dClose(){
+ const p=D.port,w=D.writer,rd=D.reader,loop=D.loop;
+ D.port=D.writer=D.reader=D.loop=null;D.ready=false;
+ if(D.pend){clearTimeout(D.pend.t);D.pend.rej(new Error('closed'));D.pend=null}
+ try{if(rd)await rd.cancel()}catch(e){}
+ try{if(loop)await loop}catch(e){}
+ try{if(w)w.releaseLock()}catch(e){}
+ try{if(p)await p.close()}catch(e){}
+}
+async function dLost(){
+ if(!D.port)return;
+ await dClose();dStat('Drone disconnected.','err');dUI();
+}
+const is288=()=>out.width===288&&out.height===72;
+function dUI(){
+ $('dConn').textContent=D.port?'Disconnect':'Connect drone';
+ $('dConn').disabled=D.busy;
+ $('dWrite').disabled=!(D.ready&&!D.busy&&is288());
+ if(D.ready&&!D.busy&&!is288())dStat('Connected. Set the size to OSD logo 288 × 72 to write it.','');
+}
+
+// logo canvas -> 96 characters. Pixel codes: 00 black, 10 white, 01 transparent (green).
+function logoChars(){
+ if(!is288())return null;
+ const d=ctx.getImageData(0,0,288,72).data,chars=[];
+ for(let row=0;row<4;row++)for(let col=0;col<24;col++){
+  const b=new Uint8Array(54);let k=0;
+  for(let y=0;y<18;y++)for(let x=0;x<12;x++){
+   const i=((row*18+y)*288+col*12+x)*4;
+   const q=(d[i]===0&&d[i+1]===0&&d[i+2]===0)?0:(d[i]===255&&d[i+1]===255&&d[i+2]===255)?2:1;
+   b[k>>2]|=q<<(6-2*(k&3));k++;
+  }
+  chars.push(b);
+ }
+ return chars;
+}
+
+async function dConnect(){
+ if(D.port){await dClose();dStat('Disconnected.','');dUI();return}
+ if(!navigator.serial){dStat('This browser cannot use USB serial. Open the file in Chrome or Edge on a computer.','err');return}
+ let port;
+ try{port=await navigator.serial.requestPort()}catch(e){return}
+ dStat('Connecting…','');
+ try{await port.open({baudRate:115200})}
+ catch(e){dStat('Could not open the port. Close Betaflight Configurator and any other program using it, then try again.','err');return}
+ D.port=port;D.writer=port.writable.getWriter();D.loop=dRead(port);dUI();
+ try{
+  const api=await mspTry(MSP_API_VERSION,[],4,800);
+  const variant=String.fromCharCode(...await mspTry(MSP_FC_VARIANT,[],2,800));
+  const ver=await mspTry(MSP_FC_VERSION,[],2,800);
+  let osd=null;
+  try{const o=await mspTry(MSP_OSD_CONFIG,[],2,800);osd={flags:o[0],video:o[1]}}catch(e){}
+  if(variant!=='BTFL'){dStat('Connected, but this is "'+variant+'" firmware, not Betaflight. Writing is turned off.','err');dUI();return}
+  const name='Betaflight '+ver.slice(0,3).join('.');
+  if(osd&&osd.flags===0){dStat(name+' connected, but it reports no OSD. Writing is turned off.','err');dUI();return}
+  if(osd&&osd.video===3){dStat(name+' is set to HD video. The logo only lives on the flight controller for analog, so writing is turned off.','err');dUI();return}
+  D.ready=true;
+  dStat(name+' connected. Ready to write the logo.','ok');dUI();
+ }catch(e){
+  await dClose();
+  dStat('The flight controller did not answer. Close Betaflight Configurator, check the USB cable and try again.','err');dUI();
+ }
+}
+async function dWrite(){
+ if(!D.ready||D.busy)return;
+ const chars=logoChars();if(!chars)return;
+ D.busy=true;dUI();$('dBarW').hidden=false;$('dBar').style.width='0';
+ let i=0;
+ try{
+  for(;i<chars.length;i++){
+   $('dBar').style.width=(i/chars.length*100)+'%';
+   dStat('Writing logo to the drone… '+(i+1)+' / '+chars.length,'');
+   await mspTry(MSP_OSD_CHAR_WRITE,[LOGO_FIRST+i,...chars[i]],3,1500);
+  }
+  $('dBar').style.width='100%';
+  dStat('Done. The logo is on the drone (characters 160–255). Power-cycle the drone to see it on the boot screen.','ok');
+ }catch(e){
+  dStat('Stopped at tile '+(i+1)+' of '+chars.length+' ('+e.message+'). Press Write again; Betaflight Configurator\u2019s Upload Font restores the default logo.','err');
+ }
+ D.busy=false;dUI();
+ setTimeout(()=>{if(!D.busy)$('dBarW').hidden=true},2000);
+}
+$('dConn').onclick=dConnect;
+$('dWrite').onclick=dWrite;
+if(navigator.serial)navigator.serial.addEventListener('disconnect',e=>{if(e.target===D.port)dLost()});
 
 img=demo();
 const sm=new Image();
